@@ -8,6 +8,8 @@
     <string name="settings_optimize_background_def">false</string>
     <string name="settings_webhook">webhook</string>
     <string name="settings_address_filter">address_filter</string>
+    <string name="settings_pause_home">pause_home</string>
+    <string name="settings_pause_home_def">true</string>
 
     <string name="settings_scan_duration_def">5</string>
     <string name="settings_scan_interval_def">300</string>

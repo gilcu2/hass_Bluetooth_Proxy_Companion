@@ -38,6 +38,7 @@ class SettingsActivity : AppCompatActivity() {
         super.onResume()
         requestRelevantRuntimePermissions()
         scheduleForegroundScan()
+        ProxyService.start(this)
     }
 
     class SettingsFragment : PreferenceFragmentCompat() {
@@ -46,6 +47,7 @@ class SettingsActivity : AppCompatActivity() {
             findPreference<Preference>(getString(R.string.settings_optimize_background))?.isEnabled = enabled
             findPreference<Preference>(getString(R.string.settings_webhook))?.isEnabled = enabled
             findPreference<Preference>(getString(R.string.settings_address_filter))?.isEnabled = enabled
+            findPreference<Preference>(getString(R.string.settings_pause_home))?.isEnabled = enabled
             findPreference<PreferenceCategory>("cat_intervals")?.isEnabled = enabled
         }
 
@@ -55,6 +57,8 @@ class SettingsActivity : AppCompatActivity() {
                 it.setOnPreferenceChangeListener { _, newValue ->
                     val enabled = newValue as Boolean
                     updateProxySection(enabled)
+                    it.isChecked = enabled
+                    ProxyService.start(requireContext())
                     true
                 }
                 updateProxySection(it.isChecked)

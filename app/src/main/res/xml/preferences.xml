@@ -20,6 +20,12 @@
             app:singleLineTitle="false"
             app:title="Only scan these addresses"
             app:summary="Comma or space separated MAC addresses. Empty scans everything."/>
+        <SwitchPreferenceCompat
+            app:key="@string/settings_pause_home"
+            app:defaultValue="@string/settings_pause_home_def"
+            app:singleLineTitle="false"
+            app:title="Pause on the webhook's own network"
+            app:summary="No scanning while on the Wi-Fi the webhook host is on - the home proxies cover it there."/>
     </PreferenceCategory>
     <PreferenceCategory app:title="Scan Intervals" app:key="cat_intervals">
         <EditTextPreference
