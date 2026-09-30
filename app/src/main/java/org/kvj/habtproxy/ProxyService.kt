@@ -123,6 +123,7 @@ class ProxyService : Service() {
                 if (pausedOnHomeNetwork()) {
                     Log.d(TAG, "On the webhook's own network, not scanning")
                     updateNotification(applicationContext, "Paused - on the home network")
+                    engine.uploadData()
                 } else {
                     engine.executeScan()
                     engine.uploadData()
@@ -141,7 +142,8 @@ class ProxyService : Service() {
      * True while the phone is on the Wi-Fi network the webhook's host is on. At home
      * the house's own proxies hear the beacons, so scanning here only costs battery.
      * Decided from the Wi-Fi link's subnet, which needs no location permission,
-     * unlike reading the SSID. A VPN into that network does not count.
+     * unlike reading the SSID. A VPN into that network does not count. Uploads still
+     * run while paused, empty, as a heartbeat.
      */
     private suspend fun pausedOnHomeNetwork(): Boolean {
         if (!preferences.getBool(this, R.string.settings_pause_home, R.string.settings_pause_home_def)) return false

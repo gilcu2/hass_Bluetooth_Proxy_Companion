@@ -115,10 +115,8 @@ class ProxyEngine(private val applicationContext: Context) {
                 arr.put(obj)
             }
         }
-        if (arr.length() == 0) {
-            Log.d(TAG, "uploadData(): Skip upload, no new devices")
-            return true
-        }
+        // Posted even when empty: Home Assistant stamps its Last Update sensor on every
+        // post, so an empty one is the heartbeat that tells a quiet proxy from a dead one.
         val result = withContext(Dispatchers.IO) {
             val conn = URL(webhook).openConnection() as HttpURLConnection
             try {
